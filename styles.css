@@ -73,7 +73,7 @@ a {
   white-space: nowrap;
 }
 
-.nav nav {
+.desktop-nav {
   display: flex;
   gap: clamp(1rem, 3vw, 2.25rem);
   font-size: var(--text-sm);
@@ -81,7 +81,6 @@ a {
 
 .nav nav a,
 .cart,
-.text-link,
 footer a {
   text-decoration-thickness: 1px;
   text-underline-offset: 0.3em;
@@ -89,7 +88,8 @@ footer a {
 
 a:focus-visible,
 button:focus-visible,
-input:focus-visible {
+input:focus-visible,
+.mobile-menu summary:focus-visible {
   outline: 3px solid var(--color-accent-light);
   outline-offset: 3px;
 }
@@ -98,6 +98,86 @@ input:focus-visible {
   justify-self: end;
   font-size: var(--text-sm);
   white-space: nowrap;
+}
+
+.mobile-menu {
+  display: none;
+  position: relative;
+}
+
+.mobile-menu summary {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.mobile-menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.mobile-menu summary span {
+  width: 22px;
+  height: 2px;
+  background: var(--color-ink);
+  transition:
+    transform 180ms ease,
+    opacity 180ms ease;
+}
+
+.mobile-menu[open] summary span:first-child {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.mobile-menu[open] summary span:nth-child(2) {
+  opacity: 0;
+}
+
+.mobile-menu[open] summary span:last-child {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+.mobile-menu nav {
+  position: absolute;
+  z-index: 2;
+  top: calc(100% + var(--space-sm));
+  right: 0;
+  width: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: var(--space-xs);
+  border: 1px solid var(--color-line);
+  background: var(--color-paper);
+  box-shadow: var(--shadow-book);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-0.5rem);
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease,
+    visibility 180ms ease;
+}
+
+.mobile-menu[open] nav {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.mobile-menu nav a {
+  padding: 0.75rem;
+}
+
+.mobile-menu nav a:hover {
+  background: var(--color-surface);
 }
 
 /* ==========================================
@@ -158,6 +238,14 @@ h1 {
   background: var(--color-ink);
   font-size: var(--text-sm);
   font-weight: 600;
+  transition:
+    background-color 180ms ease,
+    transform 180ms ease;
+}
+
+.button:hover {
+  background: var(--color-accent);
+  transform: translateY(-2px);
 }
 
 .hero-books {
@@ -221,7 +309,7 @@ h1 {
    Shared sections
 ========================================== */
 .section {
-  padding: var(--space-xl) 5%;
+  padding: var(--space-xl) max(5%, calc((100% - var(--content-width)) / 2));
   border-bottom: 1px solid var(--color-line);
 }
 
@@ -240,11 +328,6 @@ h1 {
   line-height: 1;
 }
 
-.text-link {
-  font-size: var(--text-sm);
-  font-weight: 600;
-}
-
 /* ==========================================
    Best sellers
 ========================================== */
@@ -255,13 +338,21 @@ h1 {
 }
 
 .cover {
-  height: 340px;
+  height: clamp(240px, 25vw, 340px);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   margin-bottom: var(--space-sm);
   padding: var(--space-md);
   box-shadow: 0.3rem 0.5rem 0.85rem rgb(59 52 39 / 8%);
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.book-card:hover .cover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-book);
 }
 
 .cover strong {
@@ -367,7 +458,7 @@ h1 {
   border-left: 1px solid var(--color-line);
 }
 
-.genre-grid a {
+.genre-grid > div {
   min-height: 112px;
   display: flex;
   align-items: center;
@@ -397,7 +488,7 @@ h1 {
   grid-template-columns: 1fr 1fr;
   align-items: center;
   gap: var(--space-lg);
-  padding: var(--space-lg) 8%;
+  padding: var(--space-lg) max(8%, calc((100% - var(--content-width)) / 2));
   color: var(--color-white);
   background: var(--color-deep);
 }
@@ -416,6 +507,16 @@ h1 {
   font-family: var(--font-serif);
   font-size: 1.35rem;
   font-weight: 600;
+}
+
+.desktop-nav a,
+footer a {
+  transition: color 180ms ease;
+}
+
+.desktop-nav a:hover,
+footer a:hover {
+  color: var(--color-accent);
 }
 
 .email-row {
@@ -441,6 +542,16 @@ h1 {
   background: var(--color-accent-light);
   font: 600 var(--text-sm) var(--font-sans);
   cursor: pointer;
+  transition: background-color 180ms ease;
+}
+
+.email-row button:hover {
+  background: var(--color-white);
+}
+
+.button:active,
+.email-row button:active {
+  transform: translateY(1px);
 }
 
 /* ==========================================
@@ -459,12 +570,6 @@ footer {
 footer p {
   color: var(--color-muted);
   text-align: center;
-}
-
-footer div {
-  display: flex;
-  justify-self: end;
-  gap: var(--space-md);
 }
 
 /* ==========================================
@@ -506,15 +611,16 @@ footer div {
 ========================================== */
 @media (max-width: 900px) {
   .nav {
-    grid-template-columns: 1fr auto;
+    position: relative;
+    grid-template-columns: 1fr auto auto;
   }
 
-  .nav nav {
-    grid-column: 1 / -1;
-    grid-row: 2;
-    justify-content: space-between;
-    overflow-x: auto;
-    padding: 0 0 var(--space-sm);
+  .desktop-nav {
+    display: none;
+  }
+
+  .mobile-menu {
+    display: block;
   }
 
   .nav {
@@ -528,6 +634,10 @@ footer div {
 
   .hero-copy {
     min-height: 420px;
+  }
+
+  .feature-copy {
+    padding: clamp(1.5rem, 4vw, var(--space-xl));
   }
 
   .book-grid {
@@ -557,10 +667,6 @@ footer div {
     min-height: 96px;
   }
 
-  .nav nav {
-    gap: var(--space-md);
-  }
-
   .hero-copy {
     min-height: 390px;
     padding: var(--space-xl) 7%;
@@ -585,6 +691,8 @@ footer div {
 
   .section-heading {
     align-items: start;
+    flex-wrap: wrap;
+    gap: var(--space-sm) var(--space-md);
   }
 
   .book-grid {
@@ -616,7 +724,7 @@ footer div {
     grid-template-columns: 1fr;
   }
 
-  .genre-grid a {
+  .genre-grid > div {
     min-height: 88px;
   }
 
@@ -641,8 +749,7 @@ footer div {
     padding: var(--space-md) 7%;
   }
 
-  footer p,
-  footer div {
+  footer p {
     grid-column: auto;
     grid-row: auto;
     justify-self: start;
@@ -659,10 +766,6 @@ footer div {
     font-size: 1.25rem;
   }
 
-  .nav nav {
-    gap: var(--space-sm);
-  }
-
   .book-grid {
     grid-template-columns: 1fr;
   }
@@ -673,5 +776,21 @@ footer div {
 
   .section-heading {
     gap: var(--space-sm);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .button:hover,
+  .book-card:hover .cover,
+  .button:active,
+  .email-row button:active {
+    transform: none;
   }
 }
