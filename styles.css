@@ -1,0 +1,677 @@
+/* ==========================================
+   Kitaab — shared design system
+========================================== */
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  /* Warm, restrained palette */
+  --color-paper: #f7f3e8;
+  --color-surface: #ede6d5;
+  --color-surface-strong: #ddd4bd;
+  --color-ink: #292a25;
+  --color-muted: #68675f;
+  --color-line: #d5cebd;
+  --color-accent: #9a603d;
+  --color-accent-light: #d4c69e;
+  --color-olive: #73745a;
+  --color-deep: #445044;
+  --color-white: #fffdf7;
+
+  /* Typography: two complementary families only */
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "DM Sans", Arial, sans-serif;
+
+  /* Real-world type and layout scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-hero: clamp(3.25rem, 7vw, 5.25rem);
+  --space-xs: 0.5rem;
+  --space-sm: 0.875rem;
+  --space-md: 1.5rem;
+  --space-lg: 2.5rem;
+  --space-xl: 5rem;
+  --content-width: 90rem;
+  --shadow-book: 0.45rem 0.75rem 1.5rem rgb(59 52 39 / 12%);
+}
+
+body {
+  margin: 0;
+  color: var(--color-ink);
+  background: var(--color-paper);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ==========================================
+   Header
+========================================== */
+.nav {
+  min-height: 78px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  width: min(100%, var(--content-width));
+  margin-inline: auto;
+  padding-inline: 5%;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.brand {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.nav nav {
+  display: flex;
+  gap: clamp(1rem, 3vw, 2.25rem);
+  font-size: var(--text-sm);
+}
+
+.nav nav a,
+.cart,
+.text-link,
+footer a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--color-accent-light);
+  outline-offset: 3px;
+}
+
+.cart {
+  justify-self: end;
+  font-size: var(--text-sm);
+  white-space: nowrap;
+}
+
+/* ==========================================
+   Hero
+========================================== */
+.hero {
+  min-height: 520px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: var(--space-xl) 10%;
+}
+
+.eyebrow {
+  margin: 0 0 var(--space-sm);
+  color: var(--color-accent);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+h3,
+blockquote {
+  font-family: var(--font-serif);
+  font-weight: 500;
+}
+
+h1 {
+  margin: 0 0 var(--space-md);
+  font-size: var(--text-hero);
+  line-height: 0.92;
+}
+
+.hero-copy > p:not(.eyebrow) {
+  max-width: 470px;
+  margin: 0 0 var(--space-lg);
+  color: var(--color-muted);
+  font-size: var(--text-lg);
+}
+
+.button {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem 1.35rem;
+  color: var(--color-white);
+  background: var(--color-ink);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.hero-books {
+  position: relative;
+  min-height: 520px;
+  overflow: hidden;
+  background: var(--color-surface);
+}
+
+.hero-book {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 170px;
+  height: 270px;
+  padding: var(--space-md);
+  box-shadow: var(--shadow-book);
+}
+
+.hero-book small,
+.cover small,
+.feature-cover small {
+  font-size: 0.5625rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.hero-book strong,
+.cover strong,
+.feature-cover strong {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  line-height: 1.05;
+}
+
+.hero-book-one {
+  left: 13%;
+  bottom: 42px;
+  transform: rotate(-6deg);
+  background: var(--color-surface-strong);
+}
+
+.hero-book-two {
+  z-index: 1;
+  left: 40%;
+  bottom: 76px;
+  height: 290px;
+  color: var(--color-white);
+  background: var(--color-deep);
+}
+
+.hero-book-three {
+  right: 8%;
+  bottom: 40px;
+  transform: rotate(7deg);
+  background: #b5ad91;
+}
+
+/* ==========================================
+   Shared sections
+========================================== */
+.section {
+  padding: var(--space-xl) 5%;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  margin-bottom: var(--space-lg);
+}
+
+.section-heading h2,
+.newsletter h2,
+.feature-copy h3 {
+  margin: 0;
+  font-size: clamp(2.25rem, 5vw, 3.25rem);
+  line-height: 1;
+}
+
+.text-link {
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+/* ==========================================
+   Best sellers
+========================================== */
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+
+.cover {
+  height: 340px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  margin-bottom: var(--space-sm);
+  padding: var(--space-md);
+  box-shadow: 0.3rem 0.5rem 0.85rem rgb(59 52 39 / 8%);
+}
+
+.cover strong {
+  font-size: 1.85rem;
+}
+
+.cover-one,
+.cover-three {
+  background: var(--color-surface-strong);
+}
+
+.cover-two,
+.cover-four {
+  color: var(--color-white);
+  background: var(--color-deep);
+}
+
+.cover-four {
+  background: var(--color-accent);
+}
+
+.book-card h3 {
+  margin: 0 0 0.25rem;
+  font-size: var(--text-xl);
+}
+
+.book-card p,
+.book-card span {
+  margin: 0;
+  font-size: var(--text-sm);
+}
+
+.book-card p {
+  margin-bottom: 0.5rem;
+  color: var(--color-muted);
+}
+
+.book-card span {
+  font-weight: 600;
+}
+
+/* ==========================================
+   Must reads
+========================================== */
+.must-read {
+  background: var(--color-surface);
+}
+
+.feature-book {
+  max-width: 1000px;
+  display: grid;
+  grid-template-columns: 42% 58%;
+  margin-inline: auto;
+  background: var(--color-paper);
+  border: 1px solid var(--color-line);
+}
+
+.feature-cover {
+  min-height: 430px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: var(--space-lg);
+  color: var(--color-white);
+  background: var(--color-olive);
+}
+
+.feature-cover strong {
+  font-size: clamp(2.25rem, 5vw, 3.75rem);
+}
+
+.feature-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--space-xl);
+}
+
+.feature-copy .author {
+  margin: 0.35rem 0 var(--space-md);
+  color: var(--color-muted);
+}
+
+.feature-copy blockquote {
+  margin: 0 0 var(--space-xs);
+  font-size: 1.35rem;
+  line-height: 1.45;
+}
+
+.staff {
+  margin: 0 0 var(--space-md);
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+}
+
+/* ==========================================
+   Genres
+========================================== */
+.genre-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--color-line);
+  border-left: 1px solid var(--color-line);
+}
+
+.genre-grid a {
+  min-height: 112px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  border-right: 1px solid var(--color-line);
+  border-bottom: 1px solid var(--color-line);
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.genre-grid span {
+  color: var(--color-muted);
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  font-weight: 400;
+}
+
+/* ==========================================
+   Event and newsletter
+========================================== */
+.newsletter {
+  min-height: 300px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: var(--space-lg);
+  padding: var(--space-lg) 8%;
+  color: var(--color-white);
+  background: var(--color-deep);
+}
+
+.newsletter .eyebrow {
+  color: var(--color-accent-light);
+}
+
+.newsletter h2 {
+  margin-bottom: var(--space-sm);
+}
+
+.newsletter form label {
+  display: block;
+  margin-bottom: var(--space-sm);
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+
+.email-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+}
+
+.email-row input {
+  min-width: 0;
+  height: 50px;
+  padding-inline: var(--space-sm);
+  border: 1px solid var(--color-line);
+  border-right: 0;
+  background: var(--color-white);
+  font: inherit;
+}
+
+.email-row button {
+  height: 50px;
+  padding-inline: var(--space-md);
+  border: 0;
+  color: var(--color-ink);
+  background: var(--color-accent-light);
+  font: 600 var(--text-sm) var(--font-sans);
+  cursor: pointer;
+}
+
+/* ==========================================
+   Footer
+========================================== */
+footer {
+  min-height: 120px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding-inline: 5%;
+  border-top: 1px solid var(--color-line);
+  font-size: var(--text-sm);
+}
+
+footer p {
+  color: var(--color-muted);
+  text-align: center;
+}
+
+footer div {
+  display: flex;
+  justify-self: end;
+  gap: var(--space-md);
+}
+
+/* ==========================================
+   Not found page
+========================================== */
+.not-found {
+  min-height: calc(100vh - 78px - 120px);
+  display: grid;
+  place-items: center;
+  padding: var(--space-lg) 5%;
+  text-align: center;
+}
+
+.not-found-inner {
+  max-width: 560px;
+}
+
+.not-found-code {
+  display: block;
+  color: var(--color-accent);
+  font-family: var(--font-serif);
+  font-size: clamp(5rem, 18vw, 9rem);
+  line-height: 0.8;
+}
+
+.not-found h1 {
+  margin: var(--space-md) 0 var(--space-sm);
+  font-size: clamp(2.5rem, 8vw, 4.25rem);
+}
+
+.not-found p {
+  margin: 0 auto var(--space-md);
+  color: var(--color-muted);
+  font-size: var(--text-lg);
+}
+
+/* ==========================================
+   Responsive layout
+========================================== */
+@media (max-width: 900px) {
+  .nav {
+    grid-template-columns: 1fr auto;
+  }
+
+  .nav nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-content: space-between;
+    overflow-x: auto;
+    padding: 0 0 var(--space-sm);
+  }
+
+  .nav {
+    padding-top: var(--space-sm);
+  }
+
+  .hero,
+  .newsletter {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-copy {
+    min-height: 420px;
+  }
+
+  .book-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .genre-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  footer {
+    grid-template-columns: 1fr auto;
+  }
+
+  footer p {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+
+@media (max-width: 620px) {
+  :root {
+    --space-xl: 3.5rem;
+  }
+
+  .nav {
+    min-height: 96px;
+  }
+
+  .nav nav {
+    gap: var(--space-md);
+  }
+
+  .hero-copy {
+    min-height: 390px;
+    padding: var(--space-xl) 7%;
+  }
+
+  .hero-books {
+    min-height: 400px;
+  }
+
+  .hero-book {
+    width: 130px;
+    height: 220px;
+  }
+
+  .hero-book-two {
+    height: 240px;
+  }
+
+  .section {
+    padding: var(--space-xl) 7%;
+  }
+
+  .section-heading {
+    align-items: start;
+  }
+
+  .book-grid {
+    gap: var(--space-md) var(--space-sm);
+  }
+
+  .cover {
+    height: 230px;
+    padding: var(--space-sm);
+  }
+
+  .cover strong {
+    font-size: 1.35rem;
+  }
+
+  .feature-book {
+    grid-template-columns: 1fr;
+  }
+
+  .feature-cover {
+    min-height: 330px;
+  }
+
+  .feature-copy {
+    padding: var(--space-lg) var(--space-md);
+  }
+
+  .genre-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .genre-grid a {
+    min-height: 88px;
+  }
+
+  .newsletter {
+    gap: var(--space-lg);
+    padding: var(--space-xl) 7%;
+  }
+
+  .email-row {
+    grid-template-columns: 1fr;
+    gap: var(--space-xs);
+  }
+
+  .email-row input {
+    border-right: 1px solid var(--color-line);
+  }
+
+  footer {
+    min-height: 180px;
+    grid-template-columns: 1fr;
+    gap: var(--space-sm);
+    padding: var(--space-md) 7%;
+  }
+
+  footer p,
+  footer div {
+    grid-column: auto;
+    grid-row: auto;
+    justify-self: start;
+    text-align: left;
+  }
+
+  .not-found {
+    min-height: calc(100vh - 96px - 180px);
+  }
+}
+
+@media (max-width: 420px) {
+  .brand {
+    font-size: 1.25rem;
+  }
+
+  .nav nav {
+    gap: var(--space-sm);
+  }
+
+  .book-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cover {
+    height: 280px;
+  }
+
+  .section-heading {
+    gap: var(--space-sm);
+  }
+}

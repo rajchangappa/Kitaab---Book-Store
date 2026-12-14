@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Discover thoughtful books, staff recommendations, and community events at Kitaab."
+    />
+    <title>Kitaab — Your Bookstore</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- Header: compact navigation with the cart always visible -->
+    <header class="nav">
+      <a class="brand" href="./index.html">Kitaab</a>
+      <nav aria-label="Primary navigation">
+        <a href="./404.html">Best Sellers</a>
+        <a href="./404.html">Must Read</a>
+        <a href="./404.html">Genres</a>
+        <a href="./404.html">Events</a>
+      </nav>
+      <a class="cart" href="./404.html" aria-label="Shopping cart">Cart (0)</a>
+    </header>
+
+    <main>
+      <!-- Hero: clear store introduction and primary action -->
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Your New bookseller</p>
+          <h1>Find your next<br />good read.</h1>
+          <p>
+            Staff-picked stories, thoughtful gifts, and the books everyone has
+            been talking about.
+          </p>
+          <a class="button" href="./404.html">Browse best sellers</a>
+        </div>
+
+        <div class="hero-books" aria-label="Featured books">
+          <div class="hero-book hero-book-one">
+            <small>Literary Fiction</small>
+            <strong>The Quiet<br />Between</strong>
+          </div>
+          <div class="hero-book hero-book-two">
+            <small>A Novel</small>
+            <strong>All the<br />Long Roads</strong>
+          </div>
+          <div class="hero-book hero-book-three">
+            <small>Essays</small>
+            <strong>Notes on<br />Staying</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- Best sellers: product grid -->
+      <section class="section" id="best-sellers">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Community favorites</p>
+            <h2>Best Sellers</h2>
+          </div>
+          <a class="text-link" href="./404.html"
+            >View all <span aria-hidden="true">→</span></a
+          >
+        </div>
+
+        <div class="book-grid">
+          <article class="book-card">
+            <div class="cover cover-one">
+              <small>Emma Lewis</small>
+              <strong>The Orchard<br />House</strong>
+            </div>
+            <h3>The Orchard House</h3>
+            <p>Emma Lewis</p>
+            <span>$18.99</span>
+          </article>
+          <article class="book-card">
+            <div class="cover cover-two">
+              <small>Daniel Rowe</small>
+              <strong>North of<br />Morning</strong>
+            </div>
+            <h3>North of Morning</h3>
+            <p>Daniel Rowe</p>
+            <span>$21.00</span>
+          </article>
+          <article class="book-card">
+            <div class="cover cover-three">
+              <small>Amara Cole</small>
+              <strong>A Place to<br />Begin</strong>
+            </div>
+            <h3>A Place to Begin</h3>
+            <p>Amara Cole</p>
+            <span>$16.99</span>
+          </article>
+          <article class="book-card">
+            <div class="cover cover-four">
+              <small>Theo Martin</small>
+              <strong>In the<br />Good Light</strong>
+            </div>
+            <h3>In the Good Light</h3>
+            <p>Theo Martin</p>
+            <span>$19.50</span>
+          </article>
+        </div>
+      </section>
+
+      <!-- Must reads: highlighted staff recommendation -->
+      <section class="must-read section" id="must-read">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">From our booksellers</p>
+            <h2>Must Reads</h2>
+          </div>
+          <a class="text-link" href="./404.html"
+            >See recommendations <span aria-hidden="true">→</span></a
+          >
+        </div>
+
+        <article class="feature-book">
+          <div class="feature-cover">
+            <small>Isabel Hart</small>
+            <strong>The Shape<br />of Returning</strong>
+          </div>
+          <div class="feature-copy">
+            <p class="eyebrow">Staff pick</p>
+            <h3>The Shape of Returning</h3>
+            <p class="author">By Isabel Hart</p>
+            <blockquote>
+              “Tender, observant, and beautifully paced—a story that stays with
+              you after the final page.”
+            </blockquote>
+            <p class="staff">— Maya, Store Manager</p>
+            <a class="text-link" href="./404.html"
+              >Read the story <span aria-hidden="true">→</span></a
+            >
+          </div>
+        </article>
+      </section>
+
+      <!-- Genres: simple browse shortcuts -->
+      <section class="genres section" id="genres">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Explore the shelves</p>
+            <h2>Browse by Genre</h2>
+          </div>
+        </div>
+        <div class="genre-grid">
+          <a href="./404.html">Fiction <span>128 titles →</span></a>
+          <a href="./404.html">Mystery <span>84 titles →</span></a>
+          <a href="./404.html">Cookbooks <span>52 titles →</span></a>
+          <a href="./404.html">History <span>96 titles →</span></a>
+          <a href="./404.html">Children's <span>114 titles →</span></a>
+          <a href="./404.html">Poetry <span>46 titles →</span></a>
+        </div>
+      </section>
+
+      <!-- Events and newsletter: promotion paired with a focused form -->
+      <section class="newsletter" id="events">
+        <div>
+          <p class="eyebrow">Upcoming event</p>
+          <h2>An evening with<br />Isabel Hart</h2>
+          <p>Saturday · 7:00 PM · At Kitaab</p>
+        </div>
+        <form action="./404.html" method="get">
+          <label for="email">Get event news and monthly reading lists</label>
+          <div class="email-row">
+            <input
+              id="email"
+              name="email"
+              type="email"
+              placeholder="Email address"
+              required
+            />
+            <button type="submit">Join the list</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <!-- Footer: secondary information and utility links -->
+    <footer>
+      <a class="brand" href="./index.html">Kitaab</a>
+      <p>Independent bookseller · Open daily</p>
+      <div>
+        <a href="./404.html">Instagram</a>
+        <a href="./404.html">Contact</a>
+      </div>
+    </footer>
+  </body>
+</html>
